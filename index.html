@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#332A25">
+  <title>Para Abril ♡</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Gochi+Hand&family=Pinyon+Script&family=Quicksand:wght@400;500;700&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Controles globales -->
+  <button class="volver" id="btnVolver" type="button">← Menú</button>
+
+  <button class="sonido" id="btnSonido" type="button" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/>
+      <path class="sonido__onda" d="M15.5 9a4 4 0 0 1 0 6"/>
+      <path class="sonido__onda" d="M18.5 6.5a8 8 0 0 1 0 11"/>
+      <path class="sonido__cruz" d="M16 9l5 6M21 9l-5 6"/>
+    </svg>
+    <span id="textoSonido">Sonido apagado</span>
+  </button>
+
+  <main>
+
+    <!-- ============ PORTADA ============ -->
+    <section class="pantalla pantalla--inicio is-active" id="portada" aria-label="Portada">
+      <svg class="espiral espiral--arriba" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+        <path class="c-arco" d="M300 40 A160 160 0 0 0 110 260 A110 110 0 0 0 200 330"/>
+      </svg>
+
+      <div class="cuerpo portada__cuerpo">
+        <button class="sobre-portada" id="btnSobre" type="button" aria-label="Abrir el sobre y entrar al menú">
+          <img class="sobre-portada__img" src="assets/envelope.png" alt="">
+        </button>
+        <p class="portada__texto">No volveremos a tener esta edad.<br>Ni volveremos a este junio.<br>Ni a ser así.</p>
+      </div>
+
+      <svg class="espiral espiral--abajo" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+        <path class="espiral__banda" data-espiral="15"/>
+        <path class="espiral__linea" data-espiral="15"/>
+      </svg>
+    </section>
+
+    <!-- ============ MENÚ ============ -->
+    <section class="pantalla pantalla--menu" id="menu" aria-labelledby="tituloMenu">
+      <div class="cuerpo">
+        <header class="menu__cabecera">
+          <h1 class="menu__titulo" id="tituloMenu">Elegí una carpeta</h1>
+          <p class="menu__subtitulo">Cada una guarda algo distinto. Tocá para abrirla.</p>
+        </header>
+
+        <nav class="carpetas" aria-label="Secciones">
+
+          <button class="carpeta carpeta--carta" type="button" data-destino="carta">
+            <span class="carpeta__pestana" aria-hidden="true"></span>
+            <span class="carpeta__cuerpo">
+              <svg class="carpeta__icono" viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="7" y="12" width="34" height="24" rx="2"/>
+                <path d="M7 14l17 12 17-12"/>
+              </svg>
+              <span class="carpeta__nombre">Carta</span>
+              <span class="carpeta__frase">para leer despacio</span>
+              <span class="carpeta__corazon" aria-hidden="true">♥</span>
+            </span>
+          </button>
+
+          <button class="carpeta carpeta--frases" type="button" data-destino="frases">
+            <span class="carpeta__pestana" aria-hidden="true"></span>
+            <span class="carpeta__cuerpo">
+              <svg class="carpeta__icono" viewBox="0 0 48 48" aria-hidden="true">
+                <text x="24" y="40" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="44" fill="currentColor" stroke="none">“</text>
+              </svg>
+              <span class="carpeta__nombre">Frases</span>
+              <span class="carpeta__frase">palabras prestadas</span>
+              <span class="carpeta__corazon" aria-hidden="true">♥</span>
+            </span>
+          </button>
+
+          <button class="carpeta carpeta--musica" type="button" data-destino="musica">
+            <span class="carpeta__pestana" aria-hidden="true"></span>
+            <span class="carpeta__cuerpo">
+              <svg class="carpeta__icono" viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="24" cy="24" r="16"/>
+                <circle cx="24" cy="24" r="5"/>
+              </svg>
+              <span class="carpeta__nombre">Música</span>
+              <span class="carpeta__frase">tres canciones</span>
+              <span class="carpeta__corazon" aria-hidden="true">♥</span>
+            </span>
+          </button>
+
+          <button class="carpeta carpeta--sorpresa" type="button" data-destino="sorpresa">
+            <span class="carpeta__pestana" aria-hidden="true"></span>
+            <span class="carpeta__cuerpo">
+              <svg class="carpeta__icono" viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="8" y="13" width="32" height="8" rx="1.5"/>
+                <path d="M10 21v16h28V21M24 13v24"/>
+              </svg>
+              <span class="carpeta__nombre">Sorpresa</span>
+              <span class="carpeta__frase">kit de emergencia</span>
+              <span class="carpeta__corazon" aria-hidden="true">♥</span>
+            </span>
+          </button>
+
+        </nav>
+
+        <p class="menu__pie">Abriste las cuatro. Volvé cuando quieras ♡</p>
+      </div>
+    </section>
+
+    <!-- ============ CARTA ============ -->
+    <section class="pantalla pantalla--carta" id="carta" aria-labelledby="tituloCarta">
+      <div class="cuerpo carta__cuerpo">
+        <img class="carta__luces" src="assets/luces-estrella.png" alt="" aria-hidden="true">
+
+        <div class="carta__columna">
+          <h2 class="carta__titulo" id="tituloCarta">Abril:</h2>
+          <p>Es extraño cómo, en tan poco tiempo, dejaste de ser solo una compañera para convertirte en una amiga.</p>
+          <p>Una amiga que tiene en cuenta a todos, que no deja a nadie afuera de los planes, que da consejos y te impulsa a mostrar tu mejor versión.</p>
+        </div>
+
+        <div class="carta__columna carta__columna--derecha">
+          <p>Nunca dudes de tus capacidades. Sé que, cuando querés algo, lo conseguís. No dejes que nadie te diga cómo hacer las cosas ni que te haga dudar de lo que sos capaz.</p>
+          <p>Gracias por tu ayuda y paciencia, por explicar los temas que no entiendo y por tu disposición para hacer las cosas, incluso cuando no tenemos ganas.</p>
+          <p>Gracias por ser quien sos. Nunca dejes que nadie apague tu brillo.</p>
+          <p class="carta__firma">XOXO — Nay</p>
+        </div>
+
+        <img class="carta__perro" src="assets/perro-amarillo.png" alt="" aria-hidden="true">
+      </div>
+    </section>
+
+    <!-- ============ FRASES ============ -->
+    <section class="pantalla pantalla--frases" id="frases" aria-label="Frases">
+      <div class="cuerpo frases__cuerpo">
+        <img class="frases__luna" src="assets/luna.png" alt="" aria-hidden="true">
+        <img class="frases__cafe" src="assets/cafe-pixel.png" alt="" aria-hidden="true">
+
+        <blockquote class="frase frase--1">
+          <p>Las almas más bonitas florecen<br>en el caos.</p>
+          <footer>-Edisson Cajilima Máruez</footer>
+        </blockquote>
+
+        <blockquote class="frase frase--2">
+          <p>Escribe como si nunca te fuera a leer.<br>Ama como si nunca te fueran a dejar.</p>
+          <footer>-Charles Bukowski</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ============ MÚSICA ============ -->
+    <section class="pantalla pantalla--musica" id="musica" aria-labelledby="tituloMusica">
+      <div class="cuerpo musica__cuerpo">
+
+        <div class="disco">
+          <img src="assets/vinilo.png" alt="">
+
+          <svg class="brazo" viewBox="0 0 800 800" aria-hidden="true" focusable="false">
+            <path class="brazo__arco" d="M140 250 A300 300 0 0 1 672 273"/>
+            <path class="brazo__cola" d="M672 273 Q700 380 684 466"/>
+            <circle class="brazo__pivote" cx="672" cy="273" r="24"/>
+            <circle class="brazo__pivote-centro" cx="672" cy="273" r="8"/>
+            <rect class="brazo__cabeza" x="664" y="458" width="42" height="26" rx="5" transform="rotate(12 685 471)"/>
+          </svg>
+
+          <span class="control control--play" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z"/></svg>
+          </span>
+          <span class="control control--pausa" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="7" y="6" width="3.5" height="12" rx="1"/><rect x="13.5" y="6" width="3.5" height="12" rx="1"/></svg>
+          </span>
+        </div>
+
+        <div class="playlist">
+          <h2 class="playlist__titulo" id="tituloMusica">PLAYLIST!</h2>
+
+          <ul class="pistas">
+            <li class="pista">
+              <div class="pista__cabecera">
+                <img class="pista__portada" src="assets/portada-pumas.jpg" alt="Portada de PUMAS">
+                <div>
+                  <h3 class="pista__titulo">PUMAS</h3>
+                  <p class="pista__artista">Trueno y Milo J</p>
+                </div>
+              </div>
+              <iframe class="pista__reproductor"
+                src="https://open.spotify.com/embed/track/5Iu46UfunYa0I5CFGAW59y"
+                title="PUMAS, de Trueno y Milo J, en Spotify"
+                loading="lazy"
+                allow="encrypted-media; clipboard-write; picture-in-picture"></iframe>
+            </li>
+
+            <li class="pista">
+              <div class="pista__cabecera">
+                <img class="pista__portada" src="assets/portada-el-rey.jpg" alt="Portada del álbum Intoxicados">
+                <div>
+                  <h3 class="pista__titulo">El Rey</h3>
+                  <p class="pista__artista">Intoxicados</p>
+                </div>
+              </div>
+              <iframe class="pista__reproductor"
+                src="https://open.spotify.com/embed/track/7pD3i9qZggLq6aS29NnEj3"
+                title="El Rey, de Intoxicados, en Spotify"
+                loading="lazy"
+                allow="encrypted-media; clipboard-write; picture-in-picture"></iframe>
+            </li>
+
+            <li class="pista">
+              <div class="pista__cabecera">
+                <img class="pista__portada" src="assets/portada-deja-vu.jpg" alt="Portada de Fuerza Natural, de Gustavo Cerati">
+                <div>
+                  <h3 class="pista__titulo">Deja Vu</h3>
+                  <p class="pista__artista">Gustavo Cerati</p>
+                </div>
+              </div>
+              <iframe class="pista__reproductor"
+                src="https://open.spotify.com/embed/track/6WgUNHiMwJazeG4kWPAH1m"
+                title="Deja Vu, de Gustavo Cerati, en Spotify"
+                loading="lazy"
+                allow="encrypted-media; clipboard-write; picture-in-picture"></iframe>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ SORPRESA: JUEGO DE MORSE ============ -->
+    <section class="pantalla pantalla--sorpresa" id="sorpresa" aria-labelledby="tituloSorpresa">
+      <div class="cuerpo sorpresa__cuerpo">
+
+        <header class="sorpresa__cabecera">
+          <p class="sorpresa__etiqueta">Kit de emergencia</p>
+          <h2 class="sorpresa__titulo" id="tituloSorpresa">Descifrá la palabra</h2>
+          <p class="sorpresa__ayuda">Cada grupo de puntos y rayas es una letra en código morse. Escribí la palabra secreta para abrir tu sorpresa.</p>
+        </header>
+
+        <div class="juego" id="juego">
+          <ol class="morse" id="morse" aria-label="Palabra secreta en código morse"></ol>
+          <div class="slots" id="slots" aria-label="Letras que vas escribiendo"></div>
+          <p class="juego__estado" id="estado" role="status" aria-live="polite"></p>
+
+          <div class="juego__acciones">
+            <button class="boton" id="btnEscuchar" type="button">Escuchar</button>
+            <button class="boton boton--suave" id="btnClave" type="button" aria-expanded="false" aria-controls="clave">Ver clave morse</button>
+          </div>
+
+          <div class="teclado" id="teclado" role="group" aria-label="Teclado"></div>
+          <div class="clave" id="clave" hidden></div>
+        </div>
+
+        <div class="revelado" id="revelado" aria-live="polite">
+          <p class="revelado__palabra" id="palabraRevelada"></p>
+          <p class="revelado__mensaje" id="mensajeFinal"></p>
+          <p class="revelado__firma" id="firmaFinal"></p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Capa para la lluvia final -->
+  <div class="lluvia" id="lluvia" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
